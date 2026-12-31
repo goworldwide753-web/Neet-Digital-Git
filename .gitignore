@@ -1,0 +1,11 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+images/
+questions.json
+.DS_Store
