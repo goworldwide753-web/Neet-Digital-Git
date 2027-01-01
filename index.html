@@ -2570,22 +2570,48 @@
     // ==================== CHAPTER DETAIL VIEW (Question Sets | NCERT) ====================
     let ncertSubTab = 'ncert'; // ncert | pyq | incorrect | videos | ainotes
 
+    const QUESTION_SET_SIZE = 30;
+
+    // questions.json carries no category metadata (Level 0.5, Mini Q Bank, ...),
+    // so sets are generic numbered chunks of the chapter's real question pool.
+    function buildQuestionSets(subjectId, chName) {
+      const cached = CHAPTER_CACHE.get(`${subjectId}::${normalizeChapterKey(chName)}`) || [];
+      const total = Math.max(getChapterQuestionCount(subjectId, chName), cached.length);
+      if (total === 0) {
+        return [{ num: '01', title: 'All Questions', filter: 'all', totalHint: 0, start: 0, size: 0 }];
+      }
+      const sets = [];
+      for (let start = 0; start < total; start += QUESTION_SET_SIZE) {
+        const i = sets.length + 1;
+        const size = Math.min(QUESTION_SET_SIZE, total - start);
+        sets.push({
+          num: String(i).padStart(2, '0'),
+          title: `Question Set ${i}`,
+          filter: `chunk:${start}`,
+          totalHint: size,
+          start,
+          size
+        });
+      }
+      return sets;
+    }
+
     function renderChapterDetail() {
       const subj = SUBJECTS.find(s => s.id === state.selectedSubject) || SUBJECTS[0];
       const chName = state.selectedChapter || subj.chapters[0];
       document.getElementById('ch-detail-title').textContent = chName;
       document.getElementById('ch-detail-subject').textContent = subj.name;
-      document.getElementById('ch-sets-count').innerHTML = `<span>${QUESTION_SETS.length}</span> <i data-lucide="file-text" class="w-3.5 h-3.5"></i>`;
 
       const qTotal = getChapterQuestionCount(subj.id, chName);
       const chQs = CHAPTER_CACHE.get(`${subj.id}::${normalizeChapterKey(chName)}`) || [];
-      const poolForChapter = chQs;
-      const solvedInCh = chQs.filter(q => state.answers[q.id] !== undefined).length;
+      const questionSets = buildQuestionSets(subj.id, chName);
+      document.getElementById('ch-sets-count').innerHTML = `<span>${questionSets.length}</span> <i data-lucide="file-text" class="w-3.5 h-3.5"></i>`;
 
       const setsList = document.getElementById('ch-sets-list');
-      setsList.innerHTML = QUESTION_SETS.map((set, idx) => {
-        const denom = qTotal > 0 ? Math.min(set.totalHint, qTotal) : 0;
-        const pct = denom > 0 ? Math.min(100, Math.round((solvedInCh / denom) * 100)) : 0;
+      setsList.innerHTML = questionSets.map(set => {
+        const denom = set.totalHint;
+        const solvedInSet = chQs.slice(set.start, set.start + set.size).filter(q => state.answers[q.id] !== undefined).length;
+        const pct = denom > 0 ? Math.min(100, Math.round((solvedInSet / denom) * 100)) : 0;
         return `
         <button data-set-filter="${set.filter}" data-set-title="${set.title.replace(/"/g, '&quot;')}" class="ch-set-card w-full rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 flex flex-col gap-2 hover:border-brand-400 transition text-left active:scale-[0.99]">
           <div class="flex items-center justify-between gap-3 w-full">
@@ -2604,7 +2630,7 @@
             <div class="flex-1 h-1.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
               <div class="h-full rounded-full bg-brand-500 transition-all duration-300" style="width:${pct}%"></div>
             </div>
-            <span class="tabular-nums text-[10px] font-semibold text-slate-400 shrink-0">${solvedInCh}/${denom}</span>
+            <span class="tabular-nums text-[10px] font-semibold text-slate-400 shrink-0">${solvedInSet}/${denom}</span>
           </div>
         </button>`;
       }).join('');
@@ -2612,7 +2638,7 @@
       setsList.querySelectorAll('.ch-set-card').forEach(btn => {
         btn.addEventListener('click', () => {
           showBriefLoader(() => {
-            launchChapterSession(subj.id, chName, btn.dataset.setTitle);
+            launchChapterSession(subj.id, chName, btn.dataset.setTitle, btn.dataset.setFilter);
           });
         });
       });
@@ -2965,14 +2991,19 @@
     }
 
     // ==================== CBT QUESTION PLAYER ====================
-    async function launchChapterSession(subjectId, chapterName, setTitle = '') {
+    async function launchChapterSession(subjectId, chapterName, setTitle = '', setFilter = '') {
       const subj = SUBJECTS.find(s => s.id === subjectId) || SUBJECTS[0];
       const pool = await fetchQuestionsForChapter(subjectId, chapterName);
       if (!pool || pool.length === 0) {
         return showToast(`No questions uploaded yet for ${chapterName}`, 'error');
       }
+      let sessionPool = pool;
+      if (setFilter.startsWith('chunk:')) {
+        const start = parseInt(setFilter.slice(6), 10) || 0;
+        sessionPool = pool.slice(start, start + QUESTION_SET_SIZE);
+      }
       const subtitle = setTitle ? `${chapterName} · ${setTitle}` : chapterName;
-      launchQuestionSession(pool, subj.name, subtitle, false);
+      launchQuestionSession(sessionPool, subj.name, subtitle, false);
     }
 
     async function launchDppSession() {
