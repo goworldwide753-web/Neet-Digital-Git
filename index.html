@@ -274,6 +274,12 @@
             </span>
           </button>
 
+          <!-- Account / Cloud Sync -->
+          <button id="home-account-btn" aria-label="Account & History" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-brand-500 text-xs font-bold text-slate-700 dark:text-zinc-200 transition">
+            <i data-lucide="user-circle" class="w-4 h-4 text-brand-500"></i>
+            <span id="home-account-label" class="hidden sm:inline">Sign In</span>
+          </button>
+
           <!-- Settings -->
           <button id="open-settings-btn" aria-label="Settings" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300">
             <i data-lucide="settings" class="w-5 h-5"></i>
@@ -928,30 +934,99 @@
         </button>
       </header>
       <main class="px-4 pt-4 space-y-4">
-        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 font-extrabold text-lg flex items-center justify-center">
-            N
+        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex items-center justify-between gap-3.5">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="profile-avatar" class="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 font-extrabold text-lg flex items-center justify-center shrink-0">
+              N
+            </div>
+            <div class="min-w-0">
+              <h2 id="profile-display-name" class="text-base font-bold text-slate-900 dark:text-white truncate">NEET Aspirant</h2>
+              <p id="profile-target-text" class="text-xs text-slate-500 dark:text-zinc-400">Target: NEET 2027 · Weekly goal: 200 Q's</p>
+              <p id="profile-sync-badge" class="inline-flex items-center gap-1 mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
+                Local only · Sign in to save history
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">NEET Aspirant</h2>
-            <p id="profile-target-text" class="text-xs text-slate-500 dark:text-zinc-400">Target: NEET 2027 · Weekly goal: 200 Q's</p>
+        </div>
+
+        <!-- Account / Cloud Sync Card -->
+        <div id="user-auth-card" class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <i data-lucide="cloud" class="w-4 h-4 text-brand-500"></i> Account &amp; Cloud Sync
+            </h3>
+            <span id="user-auth-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Signed out</span>
+          </div>
+
+          <!-- Logged Out Form -->
+          <div id="user-auth-logged-out" class="space-y-2.5">
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">
+              Sign in or create a free account to sync your <strong>test history</strong>, <strong>correct &amp; incorrect questions</strong>, and <strong>bookmarks</strong> across devices.
+            </p>
+            <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-zinc-800 p-1 rounded-xl text-xs font-bold">
+              <button id="auth-tab-signin" type="button" class="py-1.5 rounded-lg bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm transition">Sign In</button>
+              <button id="auth-tab-signup" type="button" class="py-1.5 rounded-lg text-slate-500 dark:text-zinc-400 transition">Create Account</button>
+            </div>
+            <input id="user-auth-email" type="email" autocomplete="email" placeholder="Email address" class="w-full rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 px-3 py-2 text-xs outline-none focus:border-brand-500" />
+            <input id="user-auth-password" type="password" autocomplete="current-password" placeholder="Password (min 6 characters)" class="w-full rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 px-3 py-2 text-xs outline-none focus:border-brand-500" />
+            <p id="user-auth-msg" class="hidden text-[11px] font-semibold px-2.5 py-1.5 rounded-lg"></p>
+            <button id="user-auth-submit-btn" type="button" class="w-full py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-900 font-bold text-xs transition shadow-sm">
+              Sign In
+            </button>
+          </div>
+
+          <!-- Logged In State -->
+          <div id="user-auth-logged-in" class="hidden space-y-2.5">
+            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p id="user-auth-email-label" class="text-xs font-bold text-emerald-900 dark:text-emerald-200 truncate">student@example.com</p>
+                <p id="user-auth-last-sync" class="text-[10px] text-emerald-700 dark:text-emerald-400">Progress synced with cloud</p>
+              </div>
+              <button id="user-auth-sync-now-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-500/40 text-[10px] font-bold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 shrink-0">
+                Sync
+              </button>
+            </div>
+            <button id="user-auth-signout-btn" type="button" class="w-full py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition">
+              Sign Out
+            </button>
           </div>
         </div>
 
         <!-- KPI Row -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
-            <p id="prof-solved" class="text-xl font-extrabold text-slate-900 dark:text-white">0</p>
-            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Solved</p>
+        <div class="grid grid-cols-4 gap-2">
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2.5 text-center">
+            <p id="prof-solved" class="text-lg font-extrabold text-slate-900 dark:text-white">0</p>
+            <p class="text-[10px] text-slate-500 dark:text-zinc-400">Solved</p>
           </div>
-          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
-            <p id="prof-accuracy" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">–</p>
-            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Accuracy</p>
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2.5 text-center">
+            <p id="prof-correct" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+            <p class="text-[10px] text-slate-500 dark:text-zinc-400">Correct</p>
           </div>
-          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
-            <p id="prof-bookmarks" class="text-xl font-extrabold text-brand-500">0</p>
-            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Bookmarks</p>
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2.5 text-center">
+            <p id="prof-accuracy" class="text-lg font-extrabold text-sky-600 dark:text-sky-400">–</p>
+            <p class="text-[10px] text-slate-500 dark:text-zinc-400">Accuracy</p>
           </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2.5 text-center">
+            <p id="prof-bookmarks" class="text-lg font-extrabold text-brand-500">0</p>
+            <p class="text-[10px] text-slate-500 dark:text-zinc-400">Bookmarks</p>
+          </div>
+        </div>
+
+        <!-- Saved History & Revision Tabs -->
+        <div id="history-card" class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <i data-lucide="history" class="w-4 h-4 text-brand-500"></i> Saved History
+            </h3>
+            <span id="history-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">0 tests</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-zinc-800 p-1 rounded-xl text-[11px] font-bold">
+            <button data-htab="tests" class="hist-tab-btn py-1.5 rounded-lg bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm transition">Tests</button>
+            <button data-htab="correct" class="hist-tab-btn py-1.5 rounded-lg text-slate-500 dark:text-zinc-400 transition">Correct</button>
+            <button data-htab="incorrect" class="hist-tab-btn py-1.5 rounded-lg text-slate-500 dark:text-zinc-400 transition">Wrong</button>
+            <button data-htab="bookmarked" class="hist-tab-btn py-1.5 rounded-lg text-slate-500 dark:text-zinc-400 transition">Saved</button>
+          </div>
+          <div id="history-tab-body" class="space-y-2 text-xs max-h-80 overflow-y-auto pr-0.5"></div>
         </div>
 
         <!-- Subject Breakdown -->
@@ -1029,6 +1104,9 @@
               <p class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">40 Qs · 40 min</p>
             </button>
           </div>
+          <p id="tb-ratio-hint" class="text-[11px] text-slate-500 dark:text-zinc-400 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40 rounded-xl px-3 py-2">
+            NEET Weightage: <strong>25% Physics · 25% Chemistry · 50% Biology</strong> (20 Phy · 20 Chem · 40 Bio)
+          </p>
         </div>
 
         <div class="space-y-2.5">
@@ -1069,6 +1147,12 @@
             <div><p id="td-qcount" class="text-base font-extrabold text-slate-900 dark:text-white">12</p><p class="text-[11px] text-slate-400">Questions</p></div>
             <div><p id="td-marks" class="text-base font-extrabold text-slate-900 dark:text-white">48</p><p class="text-[11px] text-slate-400">Max Marks</p></div>
           </div>
+          <div id="td-dist-breakdown" class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 dark:border-zinc-800 text-center text-[11px]">
+            <div class="rounded-lg bg-sky-50 dark:bg-sky-950/30 py-1.5"><span class="block text-slate-500 dark:text-zinc-400">Physics</span><strong id="td-dist-phy" class="text-sky-700 dark:text-sky-300">0</strong></div>
+            <div class="rounded-lg bg-violet-50 dark:bg-violet-950/30 py-1.5"><span class="block text-slate-500 dark:text-zinc-400">Chemistry</span><strong id="td-dist-chem" class="text-violet-700 dark:text-violet-300">0</strong></div>
+            <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 py-1.5"><span class="block text-slate-500 dark:text-zinc-400">Biology</span><strong id="td-dist-bio" class="text-emerald-700 dark:text-emerald-300">0</strong></div>
+          </div>
+          <p id="td-dist-note" class="hidden text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 rounded-lg px-2.5 py-1.5"></p>
         </div>
 
         <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 text-xs">
@@ -1227,7 +1311,13 @@
                 <h2 id="nta-qnum-label" class="text-sm font-bold text-slate-900">Question 1:</h2>
                 <span id="nta-subj-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">Physics</span>
               </div>
-              <button id="nta-scroll-down-btn" title="Scroll to bottom" class="nta-scroll-btn">↓</button>
+              <div class="flex items-center gap-1.5">
+                <button id="nta-bookmark-btn" type="button" title="Bookmark question" class="px-2 py-1 rounded border border-slate-300 bg-white text-[10px] font-bold text-slate-600 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-700 flex items-center gap-1 transition">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                  <span id="nta-bookmark-label">Save</span>
+                </button>
+                <button id="nta-scroll-down-btn" title="Scroll to bottom" class="nta-scroll-btn">↓</button>
+              </div>
             </div>
 
             <p id="nta-qtext" class="text-[14px] sm:text-[15px] leading-relaxed text-slate-900 mb-3"></p>
@@ -2079,6 +2169,9 @@
       answers: {},       // qid -> chosen option index
       bookmarks: {},     // qid -> true
       notes: {},         // qid -> string
+      questionResults: {}, // qid -> { attempts, correct_count, incorrect_count, last_chosen, last_correct, updated_at }
+      testHistory: [],   // array of completed test attempts (local cache + cloud synced)
+      historyTab: 'tests',
       sessionPool: [],   // array of question objects
       sessionTitle: '',
       sessionSubtitle: '',
@@ -2116,6 +2209,8 @@
           answers: state.answers,
           bookmarks: state.bookmarks,
           notes: state.notes,
+          questionResults: state.questionResults || {},
+          testHistory: Array.isArray(state.testHistory) ? state.testHistory.slice(0, 50) : [],
           dailyActivity: state.dailyActivity
         };
         localStorage.setItem('neetprep_clone_state_v1', JSON.stringify(toSave));
@@ -2210,9 +2305,116 @@
       }, ms);
     }
 
-    // ==================== NAVIGATION ====================
-    function navigateTo(view) {
-      const prevDepth = VIEW_DEPTH[state.currentView] ?? 0;
+    // ==================== NAVIGATION & BROWSER BACK BUTTON ====================
+    let _allowNtaLeave = false;
+    let _navInitialized = false;
+
+    function getFallbackParentView(view) {
+      const map = {
+        'qbank': 'home',
+        'chapters': 'qbank',
+        'chapter-detail': 'chapters',
+        'player': 'chapter-detail',
+        'test-builder': 'home',
+        'test-details': 'test-builder',
+        'nta-instructions': 'test-details',
+        'nta-cbt': 'test-details',
+        'test-results': 'home',
+        'admin': 'profile',
+        'courses': 'home',
+        'leaderboard': 'home',
+        'profile': 'home'
+      };
+      return map[view] || 'home';
+    }
+
+    function openNtaExitConfirm(targetView) {
+      openModal('Leave Active Test?', `
+        <div class="space-y-4">
+          <p class="text-sm text-slate-600 dark:text-zinc-300">Your mock test is currently in progress. Leaving now will stop the timer and discard unsaved answers.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="nta-exit-stay-btn" class="flex-1 py-2.5 rounded-xl bg-brand-500 text-slate-900 text-xs font-bold">Stay in Test</button>
+            <button id="nta-exit-submit-btn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Submit &amp; Save</button>
+            <button id="nta-exit-leave-btn" class="flex-1 py-2.5 rounded-xl border border-rose-300 text-rose-600 dark:text-rose-400 text-xs font-bold">Exit</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('nta-exit-stay-btn').addEventListener('click', closeModal);
+      document.getElementById('nta-exit-submit-btn').addEventListener('click', () => {
+        closeModal();
+        finishNtaTest();
+      });
+      document.getElementById('nta-exit-leave-btn').addEventListener('click', () => {
+        closeModal();
+        if (tbState.interval) { clearInterval(tbState.interval); tbState.interval = null; }
+        _allowNtaLeave = true;
+        navigateTo(targetView || 'home');
+        _allowNtaLeave = false;
+      });
+    }
+
+    function smartGoBack(fallbackView) {
+      if (state.currentView === 'nta-cbt' && !_allowNtaLeave) {
+        openNtaExitConfirm(fallbackView || 'test-details');
+        return;
+      }
+      if (window.history.length > 1 && window.history.state && window.history.state.idx > 0) {
+        window.history.back();
+      } else {
+        navigateTo(fallbackView || getFallbackParentView(state.currentView));
+      }
+    }
+
+    function initHistoryNavigation() {
+      if (_navInitialized) return;
+      _navInitialized = true;
+      // Seed base history entry so pressing Back returns inside the SPA instead of closing immediately
+      const startHash = (location.hash || '').replace(/^#/, '');
+      const validViews = new Set(Object.keys(VIEW_DEPTH));
+      const initialView = (startHash && validViews.has(startHash) && !['player','nta-cbt','test-results'].includes(startHash)) ? startHash : 'home';
+      try {
+        window.history.replaceState({ view: 'home', idx: 0 }, '', '#home');
+        if (initialView !== 'home') {
+          window.history.pushState({ view: initialView, idx: 1 }, '', '#' + initialView);
+          state.currentView = initialView;
+        }
+      } catch (e) {}
+
+      window.addEventListener('popstate', (event) => {
+        // 1. If a modal is open, close it and stay on current view
+        const modal = document.getElementById('modal-backdrop');
+        if (modal && !modal.classList.contains('hidden')) {
+          closeModal();
+          try { window.history.pushState({ view: state.currentView, idx: ((event.state && event.state.idx) || 0) + 1 }, '', '#' + state.currentView); } catch (e) {}
+          return;
+        }
+        // 2. If filter sheet is open, close it and stay on current view
+        const filterSheet = document.getElementById('filter-sheet-backdrop');
+        if (filterSheet && !filterSheet.classList.contains('hidden')) {
+          closeFilterSheet();
+          try { window.history.pushState({ view: state.currentView, idx: ((event.state && event.state.idx) || 0) + 1 }, '', '#' + state.currentView); } catch (e) {}
+          return;
+        }
+        // 3. Intercept accidental exit from an active timed NTA CBT exam
+        if (state.currentView === 'nta-cbt' && !_allowNtaLeave) {
+          const target = (event.state && event.state.view) || 'home';
+          try { window.history.pushState({ view: 'nta-cbt', idx: ((event.state && event.state.idx) || 0) + 1 }, '', '#nta-cbt'); } catch (e) {}
+          openNtaExitConfirm(target);
+          return;
+        }
+        // 4. Normal in-app back navigation
+        const nextView = (event.state && event.state.view && VIEW_DEPTH[event.state.view] !== undefined)
+          ? event.state.view
+          : 'home';
+        navigateTo(nextView, { fromHistory: true });
+      });
+    }
+
+    function navigateTo(view, opts = {}) {
+      const fromHistory = !!opts.fromHistory;
+      const replace = !!opts.replace;
+      const prevView = state.currentView;
+      const prevDepth = VIEW_DEPTH[prevView] ?? 0;
       const nextDepth = VIEW_DEPTH[view] ?? 0;
       const goingBack = nextDepth < prevDepth;
 
@@ -2226,6 +2428,18 @@
         target.classList.remove('hidden');
         void target.offsetWidth;
         target.classList.add(goingBack ? 'view-enter-back' : 'view-enter');
+      }
+
+      // Sync browser history so the Back button navigates inside the app
+      if (!fromHistory && _navInitialized) {
+        try {
+          const curIdx = (window.history.state && typeof window.history.state.idx === 'number') ? window.history.state.idx : 0;
+          if (replace || (window.history.state && window.history.state.view === view)) {
+            window.history.replaceState({ view, idx: curIdx }, '', '#' + view);
+          } else {
+            window.history.pushState({ view, idx: curIdx + 1 }, '', '#' + view);
+          }
+        } catch (e) {}
       }
 
       // Show/hide floating bottom nav (hidden inside CBT player & chapter-detail sticky CTA)
@@ -3252,17 +3466,385 @@
       lucide.createIcons();
     }
 
+    // ==================== STUDENT AUTH & CLOUD SYNC ====================
+    let USER_AUTH_MODE = 'signin'; // 'signin' | 'signup'
+    let _cloudSyncing = false;
+
+    function getCurrentUser() {
+      return (ADMIN_SESSION && ADMIN_SESSION.user) ? ADMIN_SESSION.user : null;
+    }
+
+    function recordQuestionResultLocal(qid, chosenIdx, isCorrect) {
+      if (!state.questionResults || typeof state.questionResults !== 'object') state.questionResults = {};
+      const prev = state.questionResults[qid] || { attempts: 0, correct_count: 0, incorrect_count: 0 };
+      const rec = {
+        question_id: String(qid),
+        attempts: (prev.attempts || 0) + 1,
+        correct_count: (prev.correct_count || 0) + (isCorrect ? 1 : 0),
+        incorrect_count: (prev.incorrect_count || 0) + (isCorrect ? 0 : 1),
+        last_chosen: Number(chosenIdx),
+        last_correct: !!isCorrect,
+        updated_at: new Date().toISOString()
+      };
+      state.questionResults[qid] = rec;
+      return rec;
+    }
+
+    async function syncBookmarkToCloud(qid, isSaved) {
+      const user = getCurrentUser();
+      if (!sb || !user) return;
+      try {
+        if (isSaved) {
+          await sb.from('bookmarks').upsert(
+            { user_id: user.id, question_id: String(qid) },
+            { onConflict: 'user_id,question_id' }
+          );
+        } else {
+          await sb.from('bookmarks').delete().eq('user_id', user.id).eq('question_id', String(qid));
+        }
+      } catch (err) {
+        console.warn('Bookmark sync error:', err);
+      }
+    }
+
+    async function syncQuestionResultToCloud(rec) {
+      const user = getCurrentUser();
+      if (!sb || !user || !rec) return;
+      try {
+        await sb.from('question_results').upsert({
+          user_id: user.id,
+          question_id: String(rec.question_id),
+          attempts: rec.attempts,
+          correct_count: rec.correct_count,
+          incorrect_count: rec.incorrect_count,
+          last_chosen: rec.last_chosen,
+          last_correct: rec.last_correct,
+          updated_at: rec.updated_at
+        }, { onConflict: 'user_id,question_id' });
+      } catch (err) {
+        console.warn('Question result sync error:', err);
+      }
+    }
+
+    async function syncTestAttemptToCloud(attempt) {
+      const user = getCurrentUser();
+      if (!sb || !user || !attempt) return null;
+      try {
+        const { data, error } = await sb.from('test_attempts').insert({
+          user_id: user.id,
+          title: attempt.title || 'Custom Practice Test',
+          mode: attempt.mode || 'cbt',
+          test_type: attempt.test_type || '',
+          total: attempt.total || 0,
+          correct: attempt.correct || 0,
+          incorrect: attempt.incorrect || 0,
+          unattempted: attempt.unattempted || 0,
+          marks: attempt.marks || 0,
+          max_marks: attempt.max_marks || 0,
+          duration_sec: attempt.duration_sec || 0,
+          answers: attempt.answers || []
+        }).select('id, created_at').single();
+        if (!error && data) {
+          attempt.id = data.id;
+          attempt.created_at = data.created_at;
+          saveState();
+          return data;
+        }
+      } catch (err) {
+        console.warn('Test attempt sync error:', err);
+      }
+      return null;
+    }
+
+    async function toggleBookmarkForQuestion(qid) {
+      const id = String(qid);
+      const willSave = !state.bookmarks[id];
+      if (willSave) {
+        state.bookmarks[id] = true;
+        showToast(getCurrentUser() ? 'Saved to Bookmarks (synced)' : 'Saved to Bookmarks', 'amber');
+      } else {
+        delete state.bookmarks[id];
+        showToast('Bookmark removed', 'info');
+      }
+      saveState();
+      await syncBookmarkToCloud(id, willSave);
+      if (state.currentView === 'profile') renderProfile();
+    }
+
+    async function pullAndMergeCloudUserData(showFeedback = false) {
+      const user = getCurrentUser();
+      if (!sb || !user || _cloudSyncing) return;
+      _cloudSyncing = true;
+      try {
+        // 1. Merge bookmarks (upload local guest bookmarks first, then pull all cloud bookmarks)
+        const localBmIds = Object.keys(state.bookmarks || {}).filter(k => state.bookmarks[k]);
+        if (localBmIds.length > 0) {
+          await sb.from('bookmarks').upsert(
+            localBmIds.map(qid => ({ user_id: user.id, question_id: String(qid) })),
+            { onConflict: 'user_id,question_id' }
+          );
+        }
+        const { data: bmRows } = await sb.from('bookmarks').select('question_id').eq('user_id', user.id);
+        if (Array.isArray(bmRows)) {
+          const mergedBm = { ...(state.bookmarks || {}) };
+          bmRows.forEach(r => { mergedBm[String(r.question_id)] = true; });
+          state.bookmarks = mergedBm;
+        }
+
+        // 2. Pull question results from cloud & merge with local
+        const { data: qrRows } = await sb.from('question_results').select('*').eq('user_id', user.id);
+        if (Array.isArray(qrRows)) {
+          if (!state.questionResults) state.questionResults = {};
+          qrRows.forEach(r => {
+            const id = String(r.question_id);
+            const loc = state.questionResults[id];
+            if (!loc || (r.attempts || 0) >= (loc.attempts || 0)) {
+              state.questionResults[id] = {
+                question_id: id,
+                attempts: Number(r.attempts || 0),
+                correct_count: Number(r.correct_count || 0),
+                incorrect_count: Number(r.incorrect_count || 0),
+                last_chosen: r.last_chosen !== null && r.last_chosen !== undefined ? Number(r.last_chosen) : undefined,
+                last_correct: r.last_correct,
+                updated_at: r.updated_at
+              };
+              if (r.last_chosen !== null && r.last_chosen !== undefined && state.answers[id] === undefined) {
+                state.answers[id] = Number(r.last_chosen);
+              }
+            }
+          });
+        }
+
+        // 3. Pull test attempts history
+        const { data: taRows } = await sb
+          .from('test_attempts')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(50);
+        if (Array.isArray(taRows)) {
+          state.testHistory = taRows;
+        }
+
+        saveState();
+        updateUserAuthUI();
+        if (state.currentView === 'profile') renderProfile();
+        if (showFeedback) showToast('History & bookmarks synced!', 'success');
+      } catch (err) {
+        console.warn('Cloud merge failed:', err);
+        if (showFeedback) showToast('Sync failed: ' + (err.message || err), 'error');
+      } finally {
+        _cloudSyncing = false;
+      }
+    }
+
+    function updateUserAuthUI() {
+      const user = getCurrentUser();
+      const homeLbl = document.getElementById('home-account-label');
+      const pill = document.getElementById('user-auth-pill');
+      const loggedOut = document.getElementById('user-auth-logged-out');
+      const loggedIn = document.getElementById('user-auth-logged-in');
+      const emailLbl = document.getElementById('user-auth-email-label');
+      const profName = document.getElementById('profile-display-name');
+      const profAvatar = document.getElementById('profile-avatar');
+      const syncBadge = document.getElementById('profile-sync-badge');
+
+      if (user) {
+        const email = user.email || 'Account';
+        const shortName = email.split('@')[0];
+        if (homeLbl) homeLbl.textContent = shortName.slice(0, 12);
+        if (pill) {
+          pill.textContent = 'Synced';
+          pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300';
+        }
+        if (loggedOut) loggedOut.classList.add('hidden');
+        if (loggedIn) loggedIn.classList.remove('hidden');
+        if (emailLbl) emailLbl.textContent = email;
+        if (profName) profName.textContent = shortName;
+        if (profAvatar) profAvatar.textContent = (shortName[0] || 'U').toUpperCase();
+        if (syncBadge) {
+          syncBadge.textContent = 'Cloud synced · Saved across devices';
+          syncBadge.className = 'inline-flex items-center gap-1 mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300';
+        }
+      } else {
+        if (homeLbl) homeLbl.textContent = 'Sign In';
+        if (pill) {
+          pill.textContent = 'Signed out';
+          pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300';
+        }
+        if (loggedOut) loggedOut.classList.remove('hidden');
+        if (loggedIn) loggedIn.classList.add('hidden');
+        if (profName) profName.textContent = 'NEET Aspirant';
+        if (profAvatar) profAvatar.textContent = 'N';
+        if (syncBadge) {
+          syncBadge.textContent = 'Local only · Sign in to save history';
+          syncBadge.className = 'inline-flex items-center gap-1 mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400';
+        }
+      }
+    }
+
+    function setAuthFormMode(mode) {
+      USER_AUTH_MODE = mode;
+      const tIn = document.getElementById('auth-tab-signin');
+      const tUp = document.getElementById('auth-tab-signup');
+      const btn = document.getElementById('user-auth-submit-btn');
+      const msg = document.getElementById('user-auth-msg');
+      if (msg) msg.classList.add('hidden');
+      if (mode === 'signin') {
+        tIn.className = 'py-1.5 rounded-lg bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm transition';
+        tUp.className = 'py-1.5 rounded-lg text-slate-500 dark:text-zinc-400 transition';
+        btn.textContent = 'Sign In';
+      } else {
+        tUp.className = 'py-1.5 rounded-lg bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm transition';
+        tIn.className = 'py-1.5 rounded-lg text-slate-500 dark:text-zinc-400 transition';
+        btn.textContent = 'Create Account';
+      }
+    }
+
+    async function launchCorrectReview() {
+      const qr = state.questionResults || {};
+      const ids = Object.keys(qr).filter(id => qr[id] && qr[id].last_correct === true);
+      if (!ids.length) {
+        const ansIds = Object.keys(state.answers || {});
+        if (!ansIds.length) return showToast('No correct questions saved yet', 'info');
+        const loaded = await fetchQuestionsByIds(ansIds);
+        const pool = loaded.filter(q => state.answers[q.id] === q.correct);
+        if (!pool.length) return showToast('No correct questions saved yet', 'info');
+        return launchQuestionSession(pool, 'Revision', 'Correct Questions', false);
+      }
+      const pool = await fetchQuestionsByIds(ids);
+      if (!pool.length) return showToast('Could not load saved questions', 'error');
+      launchQuestionSession(pool, 'Revision', 'Correct Questions', false);
+    }
+
+    async function reviewSavedTestAttempt(attemptIdx) {
+      const attempt = (state.testHistory || [])[attemptIdx];
+      if (!attempt || !Array.isArray(attempt.answers) || attempt.answers.length === 0) {
+        return showToast('No question list saved for this attempt', 'info');
+      }
+      const qids = attempt.answers.map(a => String(a.qid || a.question_id || '')).filter(Boolean);
+      if (!qids.length) return showToast('No questions found in this test', 'info');
+      const pool = await fetchQuestionsByIds(qids);
+      if (!pool.length) return showToast('Questions not found in database', 'error');
+      launchQuestionSession(pool, 'Test Review', attempt.title || 'Saved Test', false);
+    }
+
+    function renderHistoryTab() {
+      const tab = state.historyTab || 'tests';
+      document.querySelectorAll('.hist-tab-btn').forEach(btn => {
+        const active = btn.dataset.htab === tab;
+        btn.className = active
+          ? 'hist-tab-btn py-1.5 rounded-lg bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm transition'
+          : 'hist-tab-btn py-1.5 rounded-lg text-slate-500 dark:text-zinc-400 transition';
+      });
+
+      const body = document.getElementById('history-tab-body');
+      const badge = document.getElementById('history-count-badge');
+      if (!body) return;
+
+      const tests = Array.isArray(state.testHistory) ? state.testHistory : [];
+      if (badge) badge.textContent = `${tests.length} test${tests.length === 1 ? '' : 's'}`;
+
+      const qr = state.questionResults || {};
+      const correctIds = Object.keys(qr).filter(id => qr[id] && qr[id].last_correct === true);
+      const incorrectIds = Object.keys(qr).filter(id => qr[id] && qr[id].last_correct === false);
+      const bmIds = Object.keys(state.bookmarks || {}).filter(id => state.bookmarks[id]);
+
+      if (tab === 'tests') {
+        if (!tests.length) {
+          body.innerHTML = `<div class="py-5 text-center text-slate-400">No tests taken yet. Create a Custom Test to see your full scorecard history here.</div>`;
+          return;
+        }
+        body.innerHTML = tests.map((t, idx) => {
+          const dt = t.created_at ? new Date(t.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Recent';
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50/60 dark:bg-zinc-800/50 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-bold text-slate-900 dark:text-white truncate">${escapeHtml(t.title || 'Custom Test')}</p>
+                  <p class="text-[10px] text-slate-500 dark:text-zinc-400">${dt} · ${escapeHtml((t.test_type || 'custom').toUpperCase())} · ${t.total || 0} Qs</p>
+                </div>
+                <span class="shrink-0 font-extrabold text-brand-700 dark:text-brand-300 text-xs">${t.marks ?? 0}/${t.max_marks ?? 0}</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-200/70 dark:border-zinc-700/70">
+                <div class="flex items-center gap-2.5 text-[10px] font-bold">
+                  <span class="text-emerald-600">✓ ${t.correct ?? 0}</span>
+                  <span class="text-rose-600">✗ ${t.incorrect ?? 0}</span>
+                  <span class="text-slate-400">○ ${t.unattempted ?? 0}</span>
+                </div>
+                <button data-review-test="${idx}" class="hist-review-test-btn px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-brand-500 text-white dark:text-slate-900 text-[10px] font-bold">Review</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        body.querySelectorAll('.hist-review-test-btn').forEach(b => {
+          b.addEventListener('click', () => reviewSavedTestAttempt(Number(b.dataset.reviewTest)));
+        });
+      } else if (tab === 'correct') {
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-emerald-800 dark:text-emerald-300">${correctIds.length} Correct Questions</p>
+              <p class="text-[10px] text-emerald-700/80 dark:text-emerald-400/80">Questions you answered right</p>
+            </div>
+            <button id="hist-btn-review-correct" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold shrink-0">Review</button>
+          </div>
+          ${correctIds.slice(0, 20).map(id => {
+            const q = QUESTIONS_BY_ID.get(id);
+            return `<div class="px-3 py-2 rounded-lg border border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2"><span class="truncate text-slate-700 dark:text-zinc-200">${q ? escapeHtml(q.chapter) : 'Question #' + escapeHtml(id)}</span><span class="text-[10px] font-bold text-emerald-600 shrink-0">#${escapeHtml(id)} ✓</span></div>`;
+          }).join('')}
+        `;
+        const btn = document.getElementById('hist-btn-review-correct');
+        if (btn) btn.addEventListener('click', launchCorrectReview);
+      } else if (tab === 'incorrect') {
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-500/30 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-rose-800 dark:text-rose-300">${incorrectIds.length} Incorrect Questions</p>
+              <p class="text-[10px] text-rose-700/80 dark:text-rose-400/80">Retry mistakes to boost accuracy</p>
+            </div>
+            <button id="hist-btn-retry-wrong" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[10px] font-bold shrink-0">Retry</button>
+          </div>
+          ${incorrectIds.slice(0, 20).map(id => {
+            const q = QUESTIONS_BY_ID.get(id);
+            return `<div class="px-3 py-2 rounded-lg border border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2"><span class="truncate text-slate-700 dark:text-zinc-200">${q ? escapeHtml(q.chapter) : 'Question #' + escapeHtml(id)}</span><span class="text-[10px] font-bold text-rose-600 shrink-0">#${escapeHtml(id)} ✗</span></div>`;
+          }).join('')}
+        `;
+        const btn = document.getElementById('hist-btn-retry-wrong');
+        if (btn) btn.addEventListener('click', () => launchFilteredReview('incorrect'));
+      } else {
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-brand-500/30 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-amber-900 dark:text-brand-300">${bmIds.length} Bookmarked Questions</p>
+              <p class="text-[10px] text-amber-800/80 dark:text-amber-300/80">Your saved high-yield questions</p>
+            </div>
+            <button id="hist-btn-practice-bm" class="px-3 py-1.5 rounded-lg bg-brand-500 text-slate-900 text-[10px] font-bold shrink-0">Practice</button>
+          </div>
+          ${bmIds.slice(0, 20).map(id => {
+            const q = QUESTIONS_BY_ID.get(id);
+            return `<div class="px-3 py-2 rounded-lg border border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2"><span class="truncate text-slate-700 dark:text-zinc-200">${q ? escapeHtml(q.chapter) : 'Question #' + escapeHtml(id)}</span><span class="text-[10px] font-bold text-brand-600 shrink-0">#${escapeHtml(id)} ★</span></div>`;
+          }).join('')}
+        `;
+        const btn = document.getElementById('hist-btn-practice-bm');
+        if (btn) btn.addEventListener('click', () => launchFilteredReview('bookmarked'));
+      }
+    }
+
     function selectOption(optIdx) {
       const q = state.sessionPool[state.sessionIdx];
       const alreadyAnswered = state.answers[q.id] !== undefined;
       state.answers[q.id] = optIdx;
+      const isCorrect = optIdx === q.correct;
       if (!alreadyAnswered) {
         state.dailyActivity[3] = (state.dailyActivity[3] || 0) + 1;
         state.streak = Math.max(1, state.streak);
       }
+      const rec = recordQuestionResultLocal(q.id, optIdx, isCorrect);
       saveState();
+      syncQuestionResultToCloud(rec);
       renderPlayerQuestion();
-      if (optIdx === q.correct) {
+      if (isCorrect) {
         showToast('Correct! +4 marks', 'success');
       } else {
         showToast(`Incorrect — Correct option is ${q.correct + 1}`, 'error');
@@ -3305,23 +3887,34 @@
 
     function renderProfile() {
       const stats = getStats();
+      const qr = state.questionResults || {};
+      const qrVals = Object.values(qr);
+      const totalSolved = Math.max(stats.solved, qrVals.length);
+      const totalCorrect = Math.max(stats.correct, qrVals.filter(r => r && r.last_correct === true).length);
+      const acc = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : stats.accuracy;
+
       document.getElementById('profile-target-text').textContent = `Target: ${state.targetYear} · Weekly goal: ${state.weekGoal} Q's`;
-      document.getElementById('prof-solved').textContent = stats.solved;
-      document.getElementById('prof-accuracy').textContent = stats.accuracy === null ? '–' : `${stats.accuracy}%`;
+      document.getElementById('prof-solved').textContent = totalSolved;
+      const profCorrEl = document.getElementById('prof-correct');
+      if (profCorrEl) profCorrEl.textContent = totalCorrect;
+      document.getElementById('prof-accuracy').textContent = acc === null ? '–' : `${acc}%`;
       document.getElementById('prof-bookmarks').textContent = Object.keys(state.bookmarks).filter(k => state.bookmarks[k]).length;
+
+      updateUserAuthUI();
+      renderHistoryTab();
 
       document.getElementById('profile-subject-stats').innerHTML = SUBJECTS.map(s => {
         const st = stats.bySubject[s.id];
-        const acc = st.solved > 0 ? Math.round((st.correct / st.solved) * 100) : 0;
+        const sAcc = st.solved > 0 ? Math.round((st.correct / st.solved) * 100) : 0;
         const total = SUBJECT_COUNTS[s.id] || 0;
         return `
           <div>
             <div class="flex items-center justify-between text-xs mb-1">
               <span class="font-bold text-slate-800 dark:text-zinc-100">${s.name}</span>
-              <span class="text-slate-500 dark:text-zinc-400">${st.solved}/${total} solved · <strong>${st.solved > 0 ? acc + '%' : '–'}</strong></span>
+              <span class="text-slate-500 dark:text-zinc-400">${st.solved}/${total} solved · <strong>${st.solved > 0 ? sAcc + '%' : '–'}</strong></span>
             </div>
             <div class="h-2 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-300" style="width: ${acc}%; background-color: ${s.color}"></div>
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${sAcc}%; background-color: ${s.color}"></div>
             </div>
           </div>
         `;
@@ -4014,7 +4607,7 @@
       document.getElementById('open-incorrect-session-btn').addEventListener('click', () => launchFilteredReview('incorrect'));
 
       // CBT Player actions
-      document.getElementById('player-back-btn').addEventListener('click', () => navigateTo('chapter-detail'));
+      document.getElementById('player-back-btn').addEventListener('click', () => smartGoBack('chapter-detail'));
       document.getElementById('open-palette-btn').addEventListener('click', openPaletteModal);
       document.getElementById('btn-prev-q').addEventListener('click', () => {
         if (state.sessionIdx > 0) {
@@ -4059,16 +4652,10 @@
         `);
       });
 
-      document.getElementById('btn-toggle-bookmark').addEventListener('click', () => {
+      document.getElementById('btn-toggle-bookmark').addEventListener('click', async () => {
         const q = state.sessionPool[state.sessionIdx];
-        if (state.bookmarks[q.id]) {
-          delete state.bookmarks[q.id];
-          showToast('Bookmark removed', 'info');
-        } else {
-          state.bookmarks[q.id] = true;
-          showToast('Saved to Bookmarks', 'amber');
-        }
-        saveState();
+        if (!q) return;
+        await toggleBookmarkForQuestion(q.id);
         renderPlayerQuestion();
       });
 
@@ -4102,7 +4689,7 @@
       });
 
       // Chapter detail events
-      document.getElementById('ch-detail-back-btn').addEventListener('click', () => navigateTo('chapters'));
+      document.getElementById('ch-detail-back-btn').addEventListener('click', () => smartGoBack('chapters'));
       document.getElementById('ch-tab-question').addEventListener('click', () => {
         document.getElementById('ch-tab-question').className = 'px-4 py-1.5 rounded-lg bg-brand-100 dark:bg-brand-500/25 text-brand-700 dark:text-brand-300 text-xs font-bold transition';
         document.getElementById('ch-tab-ncert').className = 'px-4 py-1.5 rounded-lg text-slate-600 dark:text-zinc-400 text-xs font-semibold transition';
@@ -4178,7 +4765,7 @@
         renderAdminChapterCounts();
         showToast('Counts refreshed', 'info');
       });
-      document.getElementById('admin-back-btn').addEventListener('click', () => navigateTo('profile'));
+      document.getElementById('admin-back-btn').addEventListener('click', () => smartGoBack('profile'));
       document.getElementById('admin-export-btn').addEventListener('click', exportAdminBundle);
       document.querySelectorAll('.admin-tab').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4294,19 +4881,113 @@
       baby: { label: 'Baby Test', targetQs: 40, mins: 40 }
     };
 
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildBalancedTestPool(allQuestions, targetQs) {
+      const totalAvailable = allQuestions.length;
+      const cap = Math.min(targetQs, totalAvailable);
+
+      const phyQuota = Math.round(targetQs * 0.25);
+      const chemQuota = Math.round(targetQs * 0.25);
+      const bioQuota = targetQs - phyQuota - chemQuota; // 50%
+
+      const phyPool = shuffleArray(allQuestions.filter(q => q.subject === 'physics'));
+      const chemPool = shuffleArray(allQuestions.filter(q => q.subject === 'chemistry'));
+      const botPool = shuffleArray(allQuestions.filter(q => q.subject === 'botany'));
+      const zooPool = shuffleArray(allQuestions.filter(q => q.subject === 'zoology'));
+
+      // Balance Botany & Zoology evenly within the 50% Biology quota
+      const botTarget = Math.ceil(bioQuota / 2);
+      const zooTarget = Math.floor(bioQuota / 2);
+      let takeBot = botPool.slice(0, botTarget);
+      let takeZoo = zooPool.slice(0, zooTarget);
+      const botShort = botTarget - takeBot.length;
+      const zooShort = zooTarget - takeZoo.length;
+      if (botShort > 0 && zooPool.length > takeZoo.length) {
+        takeZoo = takeZoo.concat(zooPool.slice(takeZoo.length, takeZoo.length + botShort));
+      } else if (zooShort > 0 && botPool.length > takeBot.length) {
+        takeBot = takeBot.concat(botPool.slice(takeBot.length, takeBot.length + zooShort));
+      }
+
+      const takePhy = phyPool.slice(0, phyQuota);
+      const takeChem = chemPool.slice(0, chemQuota);
+
+      const usedIds = new Set([
+        ...takePhy.map(q => q.id),
+        ...takeChem.map(q => q.id),
+        ...takeBot.map(q => q.id),
+        ...takeZoo.map(q => q.id)
+      ]);
+
+      let picked = [...takePhy, ...takeChem, ...takeBot, ...takeZoo];
+      let redistributed = false;
+
+      // If any subject had fewer questions than its 25%/25%/50% quota, fill remaining slots up to targetQs (never exceeding targetQs)
+      if (picked.length < cap) {
+        const leftovers = shuffleArray(allQuestions.filter(q => !usedIds.has(q.id)));
+        const needed = cap - picked.length;
+        if (needed > 0 && leftovers.length > 0) {
+          picked = picked.concat(leftovers.slice(0, needed));
+          redistributed = true;
+        }
+      }
+
+      // Order final test in NEET section order: Physics -> Chemistry -> Botany -> Zoology
+      const secOrder = { physics: 0, chemistry: 1, botany: 2, zoology: 3 };
+      picked.sort((a, b) => (secOrder[a.subject] ?? 9) - (secOrder[b.subject] ?? 9));
+
+      const counts = {
+        physics: picked.filter(q => q.subject === 'physics').length,
+        chemistry: picked.filter(q => q.subject === 'chemistry').length,
+        biology: picked.filter(q => q.subject === 'botany' || q.subject === 'zoology').length,
+        botany: picked.filter(q => q.subject === 'botany').length,
+        zoology: picked.filter(q => q.subject === 'zoology').length
+      };
+      const avail = {
+        physics: phyPool.length,
+        chemistry: chemPool.length,
+        biology: botPool.length + zooPool.length
+      };
+
+      return {
+        pool: picked,
+        counts,
+        avail,
+        quotas: { physics: phyQuota, chemistry: chemQuota, biology: bioQuota },
+        totalAvailable,
+        targetQs,
+        redistributed
+      };
+    }
+
     function openTestBuilder() {
       navigateTo('test-builder');
       renderTestBuilder();
     }
 
     function renderTestBuilder() {
+      const meta = TB_META[tbState.type];
+      const pq = Math.round(meta.targetQs * 0.25);
+      const cq = Math.round(meta.targetQs * 0.25);
+      const bq = meta.targetQs - pq - cq;
       document.querySelectorAll('.tb-type-card').forEach(c => {
         const active = c.dataset.ttype === tbState.type;
         c.className = active
           ? 'tb-type-card p-3.5 rounded-2xl border-2 border-blue-500 bg-blue-50/40 dark:bg-blue-950/20 text-left transition'
           : 'tb-type-card p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-left transition';
       });
-      document.getElementById('tb-create-btn').textContent = `Create ${TB_META[tbState.type].label}`;
+      document.getElementById('tb-create-btn').textContent = `Create ${meta.label} (${meta.targetQs} Qs)`;
+      const hintEl = document.getElementById('tb-ratio-hint');
+      if (hintEl) {
+        hintEl.innerHTML = `NEET Weightage: <strong>25% Phy · 25% Chem · 50% Bio</strong> (target: <strong>${pq} Phy · ${cq} Chem · ${bq} Bio</strong> = ${meta.targetQs} Qs)`;
+      }
 
       document.querySelectorAll('.tb-subj-pill').forEach(p => {
         const active = p.dataset.tbsubj === tbState.subjFilter;
@@ -4361,26 +5042,53 @@
       const btn = document.getElementById('tb-create-btn');
       const prevTxt = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Loading questions…';
-      let pool = [];
+      btn.textContent = 'Building balanced paper…';
+      let allPool = [];
       try {
-        pool = await fetchQuestionsForChapters(tbState.selectedChapters);
+        allPool = await fetchQuestionsForChapters(tbState.selectedChapters);
       } finally {
         btn.disabled = false;
         btn.textContent = prevTxt;
       }
-      if (!pool.length) {
+      if (!allPool.length) {
         return showToast(`No questions uploaded yet for: ${tbState.selectedChapters.join(', ')}`, 'error');
       }
-      tbState.pool = pool;
+
       const meta = TB_META[tbState.type];
+      const built = buildBalancedTestPool(allPool, meta.targetQs);
+      tbState.pool = built.pool;
+
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-      document.getElementById('td-title').textContent = `Custom Practice Test – ${dateStr}`;
-      document.getElementById('td-subtitle').textContent = `${meta.label} format (sample preview using ${pool.length} live questions)`;
+      document.getElementById('td-title').textContent = `Custom ${meta.label} – ${dateStr}`;
+      document.getElementById('td-subtitle').textContent = `${built.pool.length} of ${meta.targetQs} target Qs sampled from ${built.totalAvailable} available in selected chapters`;
       document.getElementById('td-duration').textContent = `${meta.mins} min`;
-      document.getElementById('td-qcount').textContent = pool.length;
-      document.getElementById('td-marks').textContent = pool.length * 4;
+      document.getElementById('td-qcount').textContent = built.pool.length;
+      document.getElementById('td-marks').textContent = built.pool.length * 4;
       document.getElementById('td-syllabus').textContent = tbState.selectedChapters.join(', ');
+
+      const phyEl = document.getElementById('td-dist-phy');
+      const chemEl = document.getElementById('td-dist-chem');
+      const bioEl = document.getElementById('td-dist-bio');
+      if (phyEl) phyEl.textContent = `${built.counts.physics} / ${built.quotas.physics}`;
+      if (chemEl) chemEl.textContent = `${built.counts.chemistry} / ${built.quotas.chemistry}`;
+      if (bioEl) bioEl.textContent = `${built.counts.biology} / ${built.quotas.biology}`;
+
+      const noteEl = document.getElementById('td-dist-note');
+      if (noteEl) {
+        const missing = [];
+        if (built.avail.physics < built.quotas.physics) missing.push(`Physics (${built.avail.physics} avail)`);
+        if (built.avail.chemistry < built.quotas.chemistry) missing.push(`Chemistry (${built.avail.chemistry} avail)`);
+        if (built.avail.biology < built.quotas.biology) missing.push(`Biology (${built.avail.biology} avail)`);
+        if (missing.length > 0) {
+          noteEl.classList.remove('hidden');
+          noteEl.textContent = built.redistributed
+            ? `Target 25/25/50 could not be fully met for: ${missing.join(', ')}. Remaining slots were filled from available selected chapters (capped at ${meta.targetQs} Qs).`
+            : `Only ${built.pool.length} questions available in selected chapters (${missing.join(', ')}). Select more chapters to reach ${meta.targetQs} Qs.`;
+        } else {
+          noteEl.classList.add('hidden');
+        }
+      }
+
       navigateTo('test-details');
     }
 
@@ -4416,6 +5124,15 @@
       document.getElementById('nta-qnum-label').textContent = `Question ${tbState.idx + 1}:`;
       document.getElementById('nta-subj-badge').textContent = q.subject;
       document.getElementById('nta-qtext').textContent = q.text;
+      const ntaBmBtn = document.getElementById('nta-bookmark-btn');
+      const ntaBmLbl = document.getElementById('nta-bookmark-label');
+      if (ntaBmBtn) {
+        const isBm = !!state.bookmarks[q.id];
+        ntaBmBtn.className = isBm
+          ? 'px-2 py-1 rounded border border-amber-500 bg-amber-100 text-[10px] font-bold text-amber-800 flex items-center gap-1 transition'
+          : 'px-2 py-1 rounded border border-slate-300 bg-white text-[10px] font-bold text-slate-600 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-700 flex items-center gap-1 transition';
+        if (ntaBmLbl) ntaBmLbl.textContent = isBm ? 'Saved' : 'Save';
+      }
       const diag = document.getElementById('nta-diagram-slot');
       const ntaMediaHtml = renderQuestionImagesHtml(q, 'stem');
       if (ntaMediaHtml) { diag.innerHTML = ntaMediaHtml; diag.classList.remove('hidden'); } else { diag.innerHTML = ''; diag.classList.add('hidden'); }
@@ -4482,19 +5199,72 @@
 
     function finishNtaTest() {
       if (tbState.interval) { clearInterval(tbState.interval); tbState.interval = null; }
+      const totalDuration = Math.max(600, TB_META[tbState.type].mins * 60);
+      const elapsedSec = Math.max(0, totalDuration - (tbState.secondsLeft || 0));
       let correct = 0, incorrect = 0, unattempted = 0;
       const byGroup = { physics: { c: 0, w: 0, m: 0 }, chemistry: { c: 0, w: 0, m: 0 }, biology: { c: 0, w: 0, m: 0 } };
+      const attemptAnswers = [];
+      const recsToSync = [];
+
       tbState.pool.forEach(q => {
         const a = tbState.answers[q.id];
         const grp = (q.subject === 'physics' || q.subject === 'chemistry') ? q.subject : 'biology';
-        if (a === undefined) unattempted++;
-        else if (a === q.correct) { correct++; byGroup[grp].c++; byGroup[grp].m += 4; state.answers[q.id] = a; }
-        else { incorrect++; byGroup[grp].w++; byGroup[grp].m -= 1; state.answers[q.id] = a; }
+        const isCorrect = a !== undefined && a === q.correct;
+        attemptAnswers.push({ qid: String(q.id), chosen: a === undefined ? null : a, correct: isCorrect });
+        if (a === undefined) {
+          unattempted++;
+        } else if (isCorrect) {
+          correct++; byGroup[grp].c++; byGroup[grp].m += 4; state.answers[q.id] = a;
+          recsToSync.push(recordQuestionResultLocal(q.id, a, true));
+        } else {
+          incorrect++; byGroup[grp].w++; byGroup[grp].m -= 1; state.answers[q.id] = a;
+          recsToSync.push(recordQuestionResultLocal(q.id, a, false));
+        }
       });
-      saveState();
+
       const marks = correct * 4 - incorrect;
-      document.getElementById('res-title').textContent = document.getElementById('td-title').textContent;
-      document.getElementById('res-marks').textContent = `${marks} / ${tbState.pool.length * 4}`;
+      const maxMarks = tbState.pool.length * 4;
+      const testTitle = document.getElementById('td-title').textContent;
+
+      const attempt = {
+        title: testTitle,
+        mode: 'cbt',
+        test_type: tbState.type,
+        total: tbState.pool.length,
+        correct,
+        incorrect,
+        unattempted,
+        marks,
+        max_marks: maxMarks,
+        duration_sec: elapsedSec,
+        answers: attemptAnswers,
+        created_at: new Date().toISOString()
+      };
+      if (!Array.isArray(state.testHistory)) state.testHistory = [];
+      state.testHistory.unshift(attempt);
+      saveState();
+
+      // Cloud sync for signed-in users (fire-and-forget)
+      syncTestAttemptToCloud(attempt);
+      if (getCurrentUser() && sb && recsToSync.length > 0) {
+        const uid = getCurrentUser().id;
+        sb.from('question_results').upsert(
+          recsToSync.map(r => ({
+            user_id: uid,
+            question_id: r.question_id,
+            attempts: r.attempts,
+            correct_count: r.correct_count,
+            incorrect_count: r.incorrect_count,
+            last_chosen: r.last_chosen,
+            last_correct: r.last_correct,
+            updated_at: r.updated_at
+          })),
+          { onConflict: 'user_id,question_id' }
+        ).then(() => {}).catch(err => console.warn('Bulk result sync error:', err));
+      }
+
+      document.getElementById('res-title').textContent = testTitle;
+      document.getElementById('res-marks').textContent = `${marks} / ${maxMarks}`;
       document.getElementById('res-correct').textContent = correct;
       document.getElementById('res-incorrect').textContent = incorrect;
       document.getElementById('res-unattempted').textContent = unattempted;
@@ -4516,7 +5286,9 @@
         </div>
       `).join('');
 
+      _allowNtaLeave = true;
       navigateTo('test-results');
+      _allowNtaLeave = false;
       lucide.createIcons();
     }
 
@@ -4540,13 +5312,13 @@
 
     // Wire Test Builder, NTA CBT, Preferences & Keyboard Shortcuts
     function initBatch3Events() {
-      document.getElementById('tb-back-btn').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('tb-back-btn').addEventListener('click', () => smartGoBack('home'));
       document.getElementById('tb-search-input').addEventListener('input', renderTestBuilder);
       document.querySelectorAll('.tb-type-card').forEach(c => c.addEventListener('click', () => { tbState.type = c.dataset.ttype; renderTestBuilder(); }));
       document.querySelectorAll('.tb-subj-pill').forEach(p => p.addEventListener('click', () => { tbState.subjFilter = p.dataset.tbsubj; renderTestBuilder(); }));
       document.getElementById('tb-create-btn').addEventListener('click', openTestDetails);
 
-      document.getElementById('td-back-btn').addEventListener('click', () => navigateTo('test-builder'));
+      document.getElementById('td-back-btn').addEventListener('click', () => smartGoBack('test-builder'));
       document.getElementById('td-start-app-btn').addEventListener('click', () => showBriefLoader(() => launchQuestionSession(tbState.pool, document.getElementById('td-title').textContent, 'Custom Practice Test')));
       document.getElementById('td-start-cbt-btn').addEventListener('click', () => {
         document.getElementById('nta-inst-exam-title').textContent = document.getElementById('td-title').textContent;
@@ -4558,7 +5330,94 @@
         proc.classList.add('opacity-45', 'cursor-not-allowed');
         navigateTo('nta-instructions');
       });
-      document.getElementById('nta-inst-back-btn').addEventListener('click', () => navigateTo('test-details'));
+      document.getElementById('nta-inst-back-btn').addEventListener('click', () => smartGoBack('test-details'));
+
+      // Home account button & Profile student auth / history tabs
+      const homeAccBtn = document.getElementById('home-account-btn');
+      if (homeAccBtn) homeAccBtn.addEventListener('click', () => navigateTo('profile'));
+      const tabSignIn = document.getElementById('auth-tab-signin');
+      const tabSignUp = document.getElementById('auth-tab-signup');
+      if (tabSignIn) tabSignIn.addEventListener('click', () => setAuthFormMode('signin'));
+      if (tabSignUp) tabSignUp.addEventListener('click', () => setAuthFormMode('signup'));
+
+      const authSubmitBtn = document.getElementById('user-auth-submit-btn');
+      if (authSubmitBtn) {
+        authSubmitBtn.addEventListener('click', async () => {
+          if (!sb) return showToast('Cloud connection unavailable', 'error');
+          const email = (document.getElementById('user-auth-email').value || '').trim();
+          const password = document.getElementById('user-auth-password').value || '';
+          const msgEl = document.getElementById('user-auth-msg');
+          const showMsg = (txt, isErr) => {
+            if (!msgEl) return;
+            msgEl.textContent = txt;
+            msgEl.className = isErr
+              ? 'text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40'
+              : 'text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40';
+          };
+          if (!email || !password) return showMsg('Please enter both email and password.', true);
+          if (password.length < 6) return showMsg('Password must be at least 6 characters.', true);
+          authSubmitBtn.disabled = true;
+          const prevLabel = authSubmitBtn.textContent;
+          authSubmitBtn.textContent = USER_AUTH_MODE === 'signin' ? 'Signing in…' : 'Creating account…';
+          try {
+            if (USER_AUTH_MODE === 'signin') {
+              const { data, error } = await sb.auth.signInWithPassword({ email, password });
+              if (error) return showMsg(error.message, true);
+              ADMIN_SESSION = data.session;
+              updateAdminAuthUI();
+              updateUserAuthUI();
+              showToast('Signed in! Syncing history…', 'success');
+              await pullAndMergeCloudUserData(true);
+            } else {
+              const { data, error } = await sb.auth.signUp({ email, password });
+              if (error) return showMsg(error.message, true);
+              if (data && data.session) {
+                ADMIN_SESSION = data.session;
+                updateAdminAuthUI();
+                updateUserAuthUI();
+                showToast('Account created & signed in!', 'success');
+                await pullAndMergeCloudUserData(true);
+              } else {
+                showMsg('Account created! Please check your email to confirm, then sign in.', false);
+              }
+            }
+          } finally {
+            authSubmitBtn.disabled = false;
+            authSubmitBtn.textContent = prevLabel;
+          }
+        });
+      }
+
+      const syncNowBtn = document.getElementById('user-auth-sync-now-btn');
+      if (syncNowBtn) syncNowBtn.addEventListener('click', () => pullAndMergeCloudUserData(true));
+
+      const signOutBtn = document.getElementById('user-auth-signout-btn');
+      if (signOutBtn) {
+        signOutBtn.addEventListener('click', async () => {
+          if (sb) await sb.auth.signOut();
+          ADMIN_SESSION = null;
+          updateAdminAuthUI();
+          updateUserAuthUI();
+          showToast('Signed out', 'info');
+        });
+      }
+
+      document.querySelectorAll('.hist-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.historyTab = btn.dataset.htab;
+          renderHistoryTab();
+        });
+      });
+
+      const ntaBmBtn = document.getElementById('nta-bookmark-btn');
+      if (ntaBmBtn) {
+        ntaBmBtn.addEventListener('click', async () => {
+          const q = tbState.pool[tbState.idx];
+          if (!q) return;
+          await toggleBookmarkForQuestion(q.id);
+          renderNtaQuestion();
+        });
+      }
       document.getElementById('nta-agree-checkbox').addEventListener('change', (e) => {
         const proc = document.getElementById('nta-proceed-btn');
         proc.disabled = !e.target.checked;
@@ -4652,15 +5511,23 @@
     applyTheme();
     initBatch3Events();
     initEvents();
-    navigateTo('home');
+    initHistoryNavigation();
+    navigateTo(state.currentView || 'home', { replace: true });
+    updateUserAuthUI();
     if (sb) {
       sb.auth.getSession().then(({ data }) => {
         ADMIN_SESSION = data ? data.session : null;
         updateAdminAuthUI();
+        updateUserAuthUI();
+        if (ADMIN_SESSION && ADMIN_SESSION.user) pullAndMergeCloudUserData(false);
       });
       sb.auth.onAuthStateChange((_event, session) => {
         ADMIN_SESSION = session || null;
         updateAdminAuthUI();
+        updateUserAuthUI();
+        if (ADMIN_SESSION && ADMIN_SESSION.user && _event === 'SIGNED_IN') {
+          pullAndMergeCloudUserData(false);
+        }
       });
     }
     loadInitialSupabaseData();
