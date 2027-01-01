@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEETprep – Target Batch CBT & Daily DPP</title>
+  <meta name="theme-color" content="#F59E0B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEET Digital" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>NEET Digital – Target Batch CBT &amp; Daily DPP</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F59E0B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold' fill='%230F172A'%3EN%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -1066,8 +1071,18 @@
               <input id="pref-ai-toggle" type="checkbox" checked class="w-4 h-4 accent-amber-500" />
             </label>
           </div>
-          <button id="open-payment-history-btn" class="w-full py-2.5 rounded-xl border border-brand-300 dark:border-brand-500/30 bg-brand-50/70 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-bold flex items-center justify-center gap-1.5">
+        <button id="open-saved-notes-btn" class="w-full py-3 rounded-xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/20 text-indigo-700 dark:text-indigo-300 text-sm font-bold hover:bg-indigo-50 transition flex items-center justify-center gap-2">
+          <i data-lucide="notebook-pen" class="w-4 h-4"></i> My Saved Notes
+        </button>
+        <button id="pwa-install-btn" class="hidden w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+          <i data-lucide="download" class="w-4 h-4"></i> Install NEET Digital App
+        </button>
+        <div class="flex gap-2">
+          <button id="open-payment-history-btn" class="flex-1 py-2.5 rounded-xl border border-brand-300 dark:border-brand-500/30 bg-brand-50/70 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-bold flex items-center justify-center gap-1.5">
             <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Payment History
+          </button>
+          <button id="export-user-data-btn" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Export Progress
           </button>
         </div>
         <button id="open-admin-portal-btn" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-brand-500 text-white dark:text-slate-900 text-sm font-bold flex items-center justify-center gap-2 hover:opacity-95 transition shadow-sm">
@@ -5507,10 +5522,86 @@
       }, 1250);
     }
 
+    // ==================== PWA & POWER-UP TOOLS ====================
+    let _deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      _deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    function initAppPowerUps() {
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      const installBtn = document.getElementById('pwa-install-btn');
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!_deferredInstallPrompt) return;
+          _deferredInstallPrompt.prompt();
+          await _deferredInstallPrompt.userChoice;
+          _deferredInstallPrompt = null;
+          installBtn.classList.add('hidden');
+        });
+      }
+      const notesBtn = document.getElementById('open-saved-notes-btn');
+      if (notesBtn) {
+        notesBtn.addEventListener('click', () => {
+          const entries = Object.entries(state.notes || {}).filter(([, txt]) => String(txt || '').trim());
+          if (!entries.length) {
+            return openModal('My Saved Notes', '<p class="text-xs text-slate-500 text-center py-4">No notes saved yet. Tap the Note icon inside any practice question to add one.</p>');
+          }
+          openModal(`My Saved Notes (${entries.length})`, `
+            <div class="space-y-2.5 text-xs max-h-96 overflow-y-auto">
+              ${entries.map(([qid, txt]) => `
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800/60 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-indigo-600 dark:text-indigo-400">Question #${escapeHtml(qid)}</span>
+                    <button data-note-open="${escapeHtml(qid)}" class="note-open-q-btn px-2 py-0.5 rounded bg-brand-500 text-slate-900 font-bold text-[10px]">Open</button>
+                  </div>
+                  <p class="text-slate-700 dark:text-zinc-200 whitespace-pre-wrap">${escapeHtml(txt)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `);
+          document.querySelectorAll('.note-open-q-btn').forEach(b => b.addEventListener('click', async () => {
+            closeModal();
+            const pool = await fetchQuestionsByIds([b.dataset.noteOpen]);
+            if (pool.length) launchQuestionSession(pool, 'Saved Note', `Question #${b.dataset.noteOpen}`, false);
+            else showToast('Question not found', 'error');
+          }));
+        });
+      }
+      const exportBtn = document.getElementById('export-user-data-btn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            targetYear: state.targetYear,
+            streak: state.streak,
+            bookmarks: state.bookmarks,
+            notes: state.notes,
+            questionResults: state.questionResults,
+            testHistory: state.testHistory
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `neet-digital-progress-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Progress exported!', 'success');
+        });
+      }
+    }
+
     // Boot
     applyTheme();
     initBatch3Events();
     initEvents();
+    initAppPowerUps();
     initHistoryNavigation();
     navigateTo(state.currentView || 'home', { replace: true });
     updateUserAuthUI();

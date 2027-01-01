@@ -1,0 +1,25 @@
+{
+  "name": "NEET Digital – Target Batch CBT & Daily DPP",
+  "short_name": "NEET Digital",
+  "description": "Practice NEET Physics, Chemistry, Botany & Zoology MCQs in NTA-style CBT mode with NCERT Dissect, bookmarks, and cloud-synced history.",
+  "start_url": "/#home",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F1115",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23F59E0B'/%3E%3Ctext x='96' y='132' text-anchor='middle' font-size='112' font-family='Arial,sans-serif' font-weight='900' fill='%230F172A'%3EN%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23F59E0B'/%3E%3Ctext x='256' y='348' text-anchor='middle' font-size='296' font-family='Arial,sans-serif' font-weight='900' fill='%230F172A'%3EN%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
